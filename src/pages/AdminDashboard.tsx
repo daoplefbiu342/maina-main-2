@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Shield, Lock, Eye, EyeOff, Users, Package, Truck, Plus, Search, CheckCircle, Clock, XCircle, AlertTriangle, RefreshCw, LogOut, Mail, Phone, MapPin, Calendar, FileText, ExternalLink, Download, ChevronDown, User, Database, Settings, BarChart3, DollarSign, CreditCard as Edit, Trash2, Send, Save, X, Building, Globe, Hash } from 'lucide-react';
+import { Shield, Lock, Eye, EyeOff, Users, Package, Truck, Plus, Search, CheckCircle, Clock, AlertTriangle, RefreshCw, LogOut, MapPin, User, Database, BarChart3, DollarSign, CreditCard as Edit, Trash2, Send, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { Booking, Product } from '../types';
 
@@ -52,6 +52,8 @@ const SHIPMENT_STATUS_OPTIONS = [
   { value: 'delayed', label: 'Delayed', icon: AlertTriangle, color: 'red' },
   { value: 'returned', label: 'Returned', icon: RefreshCw, color: 'gray' },
 ];
+/* eslint-disable @typescript-eslint/no-unused-vars */
+void SHIPMENT_STATUS_OPTIONS;
 
 export default function AdminDashboard() {
   const [authenticated, setAuthenticated] = useState(false);
@@ -62,7 +64,7 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'users' | 'orders' | 'shipments' | 'products'>('dashboard');
 
   // Data states
-  const [users, setUsers] = useState<AdminUser[]>([]);
+  const [users] = useState<AdminUser[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);

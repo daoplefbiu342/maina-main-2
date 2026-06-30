@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Package, Truck, MapPin, Clock, CheckCircle, AlertTriangle, Home,
-  Calendar, ChevronRight, ChevronDown, Copy, Eye, EyeOff, LogOut, Trophy
+  ChevronDown, Copy, LogOut, Trophy
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
@@ -16,6 +16,12 @@ interface TrackingEvent {
 }
 
 interface BookingWithTracking extends Booking {
+  tracking_code?: string;
+  tracking_status?: string;
+  tracking_carrier?: string;
+  tracking_eta?: string;
+  tracking_last_update?: string;
+  tracking_notes?: string;
   tracking_history?: TrackingEvent[];
 }
 
@@ -298,7 +304,7 @@ export default function UserDashboard({ onBack }: UserDashboardProps) {
                             <div className="p-4">
                               <p className="text-xs font-bold text-gray-400 tracking-widest mb-3">TRACKING TIMELINE</p>
                               <div className="space-y-3">
-                                {booking.tracking_history.map((event, i) => {
+                                {booking.tracking_history.map((event) => {
                                   const eventConfig = STATUS_CONFIG[event.status] || STATUS_CONFIG.processing;
                                   const EventIcon = eventConfig.icon;
                                   return (
