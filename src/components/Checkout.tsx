@@ -107,7 +107,7 @@ export default function Checkout({ cart, onClose, user }: CheckoutProps) {
           orderId: orderId,
           customerEmail: form.customer_email,
           customerName: form.customer_name,
-          redirectUrl: `${window.location.origin}/success?orderId=${orderId}`,
+          redirectUrl: `${window.location.origin}/#/success?orderId=${orderId}`,
           cartItems: cart.map((item) => ({
             name: item.title,
             player: item.player_name,

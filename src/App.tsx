@@ -592,7 +592,7 @@ export default function App() {
       {/* Footer */}
       <Footer onNavigate={(p) => {
         if (p === 'admin') {
-          window.location.href = '/admin';
+          window.location.href = '/#/admin';
         } else {
           setPage(p as 'home' | 'login' | 'signup' | 'dashboard');
         }
